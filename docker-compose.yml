@@ -1,0 +1,19 @@
+# Независимый проект: не используем имя/сеть/тома существующего basket_pay_bot.
+name: alarm_bot
+services:
+  alarm:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: alarm_bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    init: true
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    # ports, volumes и network_mode: host не нужны.

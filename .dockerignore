@@ -1,0 +1,12 @@
+# Секреты и локальные файлы не отправляем в контекст сборки.
+.env
+.env.*
+.git
+.venv
+__pycache__
+**/__pycache__
+*.pyc
+*.zip
+logs
+*.log
+tests
